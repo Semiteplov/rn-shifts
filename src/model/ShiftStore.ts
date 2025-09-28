@@ -1,4 +1,4 @@
-import { flow, makeAutoObservable } from 'mobx'
+import { flow, makeAutoObservable, runInAction } from 'mobx'
 import { getShiftsByCoords } from '@api/service'
 import type { Shift } from '@dto/Shift'
 
@@ -21,11 +21,17 @@ export class ShiftStore {
     this.error = null
     try {
       const data = await getShiftsByCoords(lat, lon)
-      this.shifts = data
+      runInAction(() => {
+        this.shifts = data
+      })
     } catch (e: any) {
-      this.error = e?.message ?? 'Unknown error'
+      runInAction(() => {
+        this.error = e?.message ?? 'Unknown error'
+      })
     } finally {
-      this.loading = false
+      runInAction(() => {
+        this.loading = false
+      })
     }
   }
 
