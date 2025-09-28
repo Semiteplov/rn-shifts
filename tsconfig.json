@@ -1,0 +1,25 @@
+{
+  "extends": "@react-native/typescript-config",
+  "include": ["**/*.ts", "**/*.tsx"],
+  "exclude": ["**/node_modules", "**/Pods"],
+  "compilerOptions": {
+    "baseUrl": ".",
+    "rootDir": ".",
+    "sourceMap": true,
+    "declaration": false,
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "skipDefaultLibCheck": true,
+    "strictNullChecks": true,
+    "paths": {
+      "@api/*": ["src/api/*"],
+      "@dto/*": ["src/dto/*"],
+      "@navigation/*": ["src/navigation/*"],
+      "@model/*": ["src/model/*"],
+      "@screens/*": ["src/screens/*"],
+      "@services/*": ["src/services/*"],
+      "@components/*": ["src/components/*"],
+    }
+  }
+}
